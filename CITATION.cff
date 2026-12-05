@@ -1,0 +1,30 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+type: software
+title: "portal2-maths-audit: Auditing mathematical allocations in Portal 2 through the game-maths reachability framework"
+version: 0.1.0
+date-released: 2026-12-05
+license: MIT
+authors:
+  - family-names: "Seals"
+    given-names: "Lewis James"
+    name-suffix: "Jr."
+keywords:
+  - game engine analysis
+  - reachability
+  - Portal 2
+  - Source engine
+references:
+  - type: software
+    title: "game-maths"
+    authors:
+      - name: "ljrseals-dev"
+    repository-code: "https://github.com/ljrseals-dev/game-maths"
+  - type: software
+    title: "portal-2"
+    authors:
+      - name: "3kh0"
+    repository-code: "https://github.com/3kh0/portal-2"
+contact:
+  - name: "Lewis James Seals Jr."
+abstract: "Pipeline harnessing game-maths (ljrseals-dev), including Brute Genius. Developed with AI assistance (Smiling Moon, per the author). MIT licensed."

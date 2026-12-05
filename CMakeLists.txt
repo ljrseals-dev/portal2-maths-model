@@ -1,0 +1,25 @@
+cmake_minimum_required(VERSION 3.16)
+project(portal2_maths_audit VERSION 0.1.0 LANGUAGES CXX)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
+
+add_library(gmp_probe INTERFACE)
+target_include_directories(gmp_probe INTERFACE ${CMAKE_CURRENT_SOURCE_DIR}/include)
+
+add_library(gmp_predicates STATIC src/predicates.cpp)
+target_link_libraries(gmp_predicates PUBLIC gmp_probe)
+
+add_executable(probe_smoke src/smoke_driver.cpp)
+target_link_libraries(probe_smoke PRIVATE gmp_probe gmp_predicates)
+
+option(GMP_BUILD_TESTS "Build unit tests" ON)
+if(GMP_BUILD_TESTS)
+  enable_testing()
+  add_executable(test_predicates tests/test_predicates.cpp)
+  target_link_libraries(test_predicates PRIVATE gmp_predicates)
+  add_test(NAME predicates COMMAND test_predicates)
+  add_executable(test_probe tests/test_probe.cpp)
+  target_link_libraries(test_probe PRIVATE gmp_probe gmp_predicates)
+  add_test(NAME probe COMMAND test_probe)
+endif()

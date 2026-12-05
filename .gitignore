@@ -1,0 +1,8 @@
+build/
+*.jsonl
+!data/sample_portal2_maths.jsonl
+results/figures/*.png
+__pycache__/
+*.pyc
+.DS_Store
+.vscode/

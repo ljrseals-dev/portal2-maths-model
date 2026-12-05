@@ -1,0 +1,18 @@
+# UNVERIFIED TEMPLATE. sample_reachable_configs() is not defined in the tree;
+# view.fov is degrees, not the zoom scale the predicate expects: convert first.
+--- a/game/client/view.cpp
++++ b/game/client/view.cpp
+@@ -1,3 +1,6 @@
++#include "gmp/probe.hpp"
++extern gmp::Probe* g_pMathsProbe;
++
+ void CViewRender::Render( CViewSetup &view, ... )
+ {
++    if (g_pMathsProbe) {
++        std::vector<gmp::Vec2> reachable = sample_reachable_configs(GetLocalPlayer());
++        const double zoom = 90.0 / view.fov;   // placeholder mapping
++        g_pMathsProbe->camera("camera_frustum", reachable,
++            { { view.origin.x, view.origin.y }, zoom });
++    }
+     // existing render code
+ }

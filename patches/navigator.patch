@@ -1,0 +1,16 @@
+# UNVERIFIED TEMPLATE. ai_* variables and CommitPath signature are placeholders.
+--- a/game/server/ai/navigator.cpp
++++ b/game/server/ai/navigator.cpp
+@@ -1,3 +1,6 @@
++#include "gmp/probe.hpp"
++extern gmp::Probe* g_pMathsProbe;
++
+ bool CAI_Navigator::CommitPath(...)
+ {
++    if (g_pMathsProbe) {
++        const double margin = gmp::reachability_margin(ai_gravity, ai_speed, ai_jump, ai_hold,
++            { ai_pos.x, ai_pos.y }, { target_pos.x, target_pos.y }, nav_obstacles);
++        g_pMathsProbe->brute_genius("ai_path", path_fitness, margin, "walk()");
++    }
+     // existing path commit
+ }

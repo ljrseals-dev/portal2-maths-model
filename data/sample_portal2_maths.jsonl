@@ -1,0 +1,3 @@
+{"ts": 0, "probe": "reachability", "subsystem": "player_jump", "fields": {"g": 800.0, "vx_max": 312.0, "vy_jump": 341.0, "hold_max": 0.5, "margin": 41.092, "safe": true}}
+{"ts": 1, "probe": "camera", "subsystem": "camera_frustum", "fields": {"points": 10, "zoom": 0.6, "safe": true}}
+{"ts": 2, "probe": "brute_genius", "subsystem": "ai_path", "fields": {"fitness": 0.72, "margin": 0.5, "expr": "walk(1.2)"}}
